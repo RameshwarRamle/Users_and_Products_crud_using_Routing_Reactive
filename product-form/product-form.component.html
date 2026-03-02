@@ -1,0 +1,33 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="card p-2 bg-info">
+            <div class="card p-3">
+                <h1 class="bg-warning text-center">{{isineditmode ? "Update Product" : "Add Product"}}</h1>
+                <form [formGroup]="productsform">
+                    <div class="form-group">
+                        <label for="name">Name<sup>*</sup></label>
+                        <input type="text" class="form-control" formControlName="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Price<sup>*</sup></label>
+                        <input type="text" class="form-control" formControlName="price">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category<sup>*</sup></label>
+                        <input type="text" class="form-control" formControlName="category">
+                    </div>
+                    <div class="form-group">
+                        <label for="inStock">In Stock<sup>*</sup></label>
+                        <select id="inStock" class="form-control" formControlName="inStock">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>   
+                        </select>
+                    </div>
+
+                    <button *ngIf="!isineditmode" mat-raised-button color="primary" class="btn-block" (click)="onSubmit()">Add Product</button>
+                    <button *ngIf="isineditmode" mat-raised-button color="primary" class="btn-block"type="button" (click)="onUpdate()">Update Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

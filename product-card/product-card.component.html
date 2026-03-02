@@ -1,0 +1,50 @@
+<div class="row mt-5">
+    <div class="col-md-8 offset-md-2">
+        <mat-card class="shadow-lg p-3 rounded">
+
+
+            <mat-card-header>
+                <mat-card-title class="fw-bold fs-4">
+                    {{ productobj.name }}
+                </mat-card-title>
+
+                <mat-card-subtitle>
+                    <span class="badge" [ngClass]="productobj.inStock ? 'bg-success' : 'bg-danger'">
+                        {{ productobj.inStock ? 'In Stock' : 'Out of Stock' }}
+                    </span>
+                </mat-card-subtitle>
+            </mat-card-header>
+
+           <mat-divider class="mb-3"></mat-divider>
+
+
+            <mat-card-content>
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>Category:</strong>
+                    <span>{{ productobj.category }}</span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <strong>Price:</strong>
+                    <span class="text-primary fw-bold">
+                        ₹ {{ productobj.price }}
+                    </span>
+                </div>
+            </mat-card-content>
+
+            <mat-divider class="mb-3"></mat-divider>
+
+
+            <mat-card-actions class="d-flex justify-content-between">
+                <button mat-raised-button color="primary" [routerLink]="['/products', productobj.id, 'edit']">
+                    Edit
+                </button>
+
+                <button mat-raised-button color="warn" (click)="onRemove()">
+                    Remove
+                </button>
+            </mat-card-actions>
+
+        </mat-card>
+    </div>
+</div>
